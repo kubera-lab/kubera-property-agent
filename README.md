@@ -2,6 +2,8 @@
 
 A small read-only agent that checks a property record against official open data. You give it a UK postcode and the district written in the record. It looks up the real district, compares the two, checks the river and sea flood map for England, and returns one JSON report with every source, time and step.
 
+![How the agent decides its steps](docs/screenshots/property-agent-flow.svg)
+
 Python standard library only. No API keys, no paid services, nothing to install.
 
 ## Status

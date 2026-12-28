@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="360" fill="#0f172a"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker></defs>
+  <text x="24" y="34" fill="#e2e8f0" font-size="18" font-weight="600">KUBERA Property Agent — guarded steps, one optional model choice</text>
+  <g font-size="13" fill="#e2e8f0">
+    <rect x="24" y="70" width="150" height="58" rx="8" fill="#1e293b" stroke="#334155"/><text x="40" y="96">Input</text><text x="40" y="114" fill="#94a3b8" font-size="11">postcode + claimed district</text>
+    <rect x="214" y="70" width="160" height="58" rx="8" fill="#1e293b" stroke="#334155"/><text x="230" y="96">postcode_lookup</text><text x="230" y="114" fill="#94a3b8" font-size="11">postcodes.io · forced</text>
+    <rect x="414" y="60" width="200" height="78" rx="8" fill="#172554" stroke="#3b82f6"/><text x="430" y="86">Choice point</text><text x="430" y="104" fill="#93c5fd" font-size="11">allowed: record_check, flood_lookup</text><text x="430" y="122" fill="#93c5fd" font-size="11">local qwen2.5:3b picks one (1 call)</text>
+    <rect x="654" y="40" width="170" height="50" rx="8" fill="#1e293b" stroke="#334155"/><text x="670" y="62">record_check</text><text x="670" y="80" fill="#94a3b8" font-size="11">district comparison</text>
+    <rect x="654" y="108" width="170" height="50" rx="8" fill="#1e293b" stroke="#334155"/><text x="670" y="130">flood_lookup</text><text x="670" y="148" fill="#94a3b8" font-size="11">Environment Agency, OGL</text>
+    <rect x="414" y="210" width="200" height="58" rx="8" fill="#1e293b" stroke="#334155"/><text x="430" y="236">finish</text><text x="430" y="254" fill="#94a3b8" font-size="11">only after both checks</text>
+    <rect x="654" y="210" width="270" height="58" rx="8" fill="#14532d" stroke="#22c55e"/><text x="670" y="236">Verdict + journal</text><text x="670" y="254" fill="#86efac" font-size="11">consistent · suspicious · invalid_input · MISSING</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="174" y1="99" x2="212" y2="99"/><line x1="374" y1="99" x2="412" y2="99"/>
+    <line x1="614" y1="85" x2="652" y2="66"/><line x1="614" y1="112" x2="652" y2="132"/>
+    <path d="M824,133 C880,180 700,190 600,208"/><line x1="614" y1="239" x2="652" y2="239"/>
+  </g>
+  <text x="24" y="312" fill="#94a3b8" font-size="12">The model sees only the goal, step statuses and allowed action names — never the postcode, addresses or source data.</text>
+  <text x="24" y="332" fill="#94a3b8" font-size="12">Bad input stops before any network or model call. Real run on 28 Dec 2026: choice run consistent, negative run invalid_input.</text>
+</svg>
