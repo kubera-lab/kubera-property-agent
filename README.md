@@ -10,7 +10,7 @@ Python standard library only. No API keys, no paid services, nothing to install.
 | :--- | :--- |
 | Rules mode (no AI model) | Verified: real runs against the live public sources, see [TEST_EVIDENCE.md](TEST_EVIDENCE.md) |
 | Unit tests | 45 tests on Windows: 44 pass, 1 skipped because it applies only outside Windows |
-| Local AI model mode (Qwen through Ollama) | **PENDING.** Tested only with a simulated model. No real model run has been made |
+| Local AI model mode (Qwen through Ollama) | Verified once: two real runs with qwen2.5:3b on 28 December 2026 (choice run `consistent`, negative run `invalid_input`), see [TEST_EVIDENCE.md](TEST_EVIDENCE.md). Reliability over many runs is not yet measured |
 
 This is a prototype, version 0.2, not a hosted service.
 
@@ -45,7 +45,7 @@ Exit code 0 means the evidence is complete, 2 means invalid or out of scope, 3 m
 After an English postcode is confirmed, two checks are allowed: compare the district, or query the flood map. The planner picks the order, and both must finish before a verdict. Every choice passes a guard that rejects unknown tools, repeats, skipped steps, early finishes and malformed answers. Details are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Rules planner (default):** fixed priority, no AI.
-- **Local model planner (optional, pending):** a local Qwen model may choose only the order of those two checks. It never sees the postcode or district, and cannot change facts, web addresses or the verdict.
+- **Local model planner (optional):** a local Qwen model may choose only the order of those two checks. It never sees the postcode or district, and cannot change facts, web addresses or the verdict.
 
 `launch_local_model.py` is written for the author's Windows computer. It needs an existing shared lock file, so that two programs do not use the model at once, and an explicit consent flag. It will not start elsewhere without changes.
 
